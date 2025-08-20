@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>생활계획표</title>
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="한국의 생활계획표 - 24시간 원형 차트로 하루 일정을 시각적으로 관리하세요. 무료 온라인 스케줄러"
+    />
+    <meta
+      name="keywords"
+      content="생활계획표, 일정관리, 스케줄러, 원형차트, 시간관리, 하루계획, 무료스케줄러, 한국"
+    />
+    <meta name="author" content="Korean Life Planner" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Korean" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://moonhr.github.io/life-plan" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@type": "WebApplication",
+        "name": "한국의 생활계획표",
+        "description": "24시간 원형 차트로 하루 일정을 시각적으로 관리하는 무료 온라인 스케줄러",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "inLanguage": "ko",
+        "author": {
+          "@type": "Person",
+          "name": "Korean Life Planner Developer"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>생활계획표</h1>
+
+      <div class="main-content">
+        <div class="chart-section">
+          <div class="chart-container">
+            <canvas id="schedule-chart"></canvas>
+          </div>
+
+          <div class="color-legend">
+            <div class="color-item">
+              <div class="color-box" style="background: #6c5ce7"></div>
+              <span>수면</span>
+            </div>
+            <div class="color-item">
+              <div class="color-box" style="background: #00d2d3"></div>
+              <span>식사</span>
+            </div>
+            <div class="color-item">
+              <div class="color-box" style="background: #fdcb6e"></div>
+              <span>학습/업무</span>
+            </div>
+            <div class="color-item">
+              <div class="color-box" style="background: #fd79a8"></div>
+              <span>휴식</span>
+            </div>
+            <div class="color-item">
+              <div class="color-box" style="background: #a29bfe"></div>
+              <span>운동</span>
+            </div>
+            <div class="color-item">
+              <div class="color-box" style="background: #ff7675"></div>
+              <span>기타</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-section">
+          <div class="tabs">
+            <button class="tab active" onclick="switchTab('schedule')">
+              기본입력
+            </button>
+            <button class="tab" onclick="switchTab('bulk')">구글용지</button>
+          </div>
+
+          <div id="schedule-tab" class="tab-content active">
+            <div class="input-section">
+              <h3>한국의 생활계획표</h3>
+
+              <div class="input-row">
+                <input
+                  type="time"
+                  class="time-input"
+                  id="new-time"
+                  value="07:00"
+                  aria-label="time"
+                />
+                <input
+                  type="text"
+                  class="activity-input"
+                  id="new-activity"
+                  placeholder="활동 내용"
+                />
+                <button class="btn btn-add" onclick="addScheduleItem()">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div class="schedule-list" id="schedule-list">
+              <!-- 스케줄 항목들이 여기에 표시됩니다 -->
+            </div>
+
+            <div class="action-buttons">
+              <button class="action-btn btn-save" onclick="saveSchedule()">
+                계획표 저장
+              </button>
+              <button class="action-btn btn-print" onclick="printSchedule()">
+                Print
+              </button>
+            </div>
+          </div>
+
+          <div id="bulk-tab" class="tab-content">
+            <div style="padding: 20px; text-align: center; color: #666">
+              <p>구글 시트나 엑셀에서 복사한 데이터를</p>
+              <p>여기에 붙여넣기 하여 일괄 입력할 수 있습니다.</p>
+              <textarea
+                style="
+                  width: 100%;
+                  height: 200px;
+                  margin: 20px 0;
+                  padding: 10px;
+                  border: 1px solid #ddd;
+                  border-radius: 5px;
+                "
+                placeholder="시간	활동&#10;07:00	기상&#10;08:00	아침&#10;..."
+              ></textarea>
+              <button class="btn btn-add" style="width: 100%">일괄 입력</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
